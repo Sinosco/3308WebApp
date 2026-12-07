@@ -144,7 +144,9 @@ const AjaxSpeedruns = ({ url }) => {
                 &nbsp;
                 <button onClick={clearFilter}>Clear</button>
             </h3>
+            <div className="tableScroll">
             <table>
+                <thead>
                 <tr>
                     <th></th> {/* column for the edit icon */}
                     <th></th> {/* column for the delete icon */}
@@ -165,18 +167,16 @@ const AjaxSpeedruns = ({ url }) => {
                     </th>
                     <th onClick={() => sortByProp("Starting_Structure", "text")}
                         className="textAlignCenter">
-                        <img src="icons/dark/blackDownSort.png" />Starting Structure
+                        <img src="icons/dark/blackDownSort.png" />Structure / Bastion
                     </th>
-                    <th onClick={() => sortByProp("Bastion_Type", "text")}
-                        className="textAlignCenter">
-                        <img src="icons/dark/blackDownSort.png" />Bastion Type
-                    </th>
+                    <th>Run Notes</th>
                     <th onClick={() => sortByProp("userEmail", "text")}
                         className="textAlignCenter">
-                        <img src="icons/dark/blackDownSort.png" />User Email
+                        <img src="icons/dark/blackDownSort.png" />Posted By
                     </th>
                 </tr>
-
+                </thead>
+                <tbody>
                 {
                     filteredList.map((listObj, index) =>
                         <tr key={listObj.Player_id || index}>
@@ -194,14 +194,18 @@ const AjaxSpeedruns = ({ url }) => {
                             <td className="textAlignRight">{listObj.Nether_Enter_Time}</td>
                             <td className="textAlignRight">{listObj.Stronghold_Enter_Time}</td>
                             <td className="textAlignRight">{listObj.Final_Time}</td>
-                            <td>{listObj.Starting_Structure}</td>
-                            <td>{listObj.Bastion_Type}</td>
-                            <td>{listObj.userEmail}</td>
+                            <td>
+                                <p className="cellLine">{listObj.Starting_Structure}</p>
+                                <p className="cellLine">{listObj.Bastion_Type}</p>
+                            </td>
+                            <td className="notesCell">{listObj.Run_Notes}</td>
+                            <td className="emailCell">{listObj.userEmail}</td>
                         </tr>
                     )
                 }
-
+                </tbody>
             </table>
+            </div>
         </div>
     );
 

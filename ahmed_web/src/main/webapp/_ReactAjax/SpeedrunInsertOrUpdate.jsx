@@ -23,6 +23,7 @@ const SpeedrunInsertOrUpdate = () => {
         "Final_Time": "",
         "Starting_Structure": "",
         "Bastion_Type": "",
+        "Run_Notes": "",
         "web_user_id": "",
         "errorMsg": ""
     };
@@ -60,6 +61,7 @@ const SpeedrunInsertOrUpdate = () => {
             "Final_Time": speedrunData.Final_Time,
             "Starting_Structure": speedrunData.Starting_Structure,
             "Bastion_Type": speedrunData.Bastion_Type,
+            "Run_Notes": speedrunData.Run_Notes,
             "web_user_id": speedrunData.web_user_id
         };
         console.log("speedrunInputObj on next line");
@@ -184,7 +186,7 @@ const SpeedrunInsertOrUpdate = () => {
                     <tr>
                         <td>Nether Enter Time (HH:MM:SS)</td>
                         <td>
-                            <input value={speedrunData.Nether_Enter_Time}
+                            <input value={speedrunData.Nether_Enter_Time} placeholder="00:00:00"
                                 onChange={e => setSpeedrunData(setProp(speedrunData, "Nether_Enter_Time", e.target.value))} />
                         </td>
                         <td className="error">{errorObj.Nether_Enter_Time}</td>
@@ -192,7 +194,7 @@ const SpeedrunInsertOrUpdate = () => {
                     <tr>
                         <td>Stronghold Enter Time (HH:MM:SS)</td>
                         <td>
-                            <input value={speedrunData.Stronghold_Enter_Time}
+                            <input value={speedrunData.Stronghold_Enter_Time} placeholder="00:00:00"
                                 onChange={e => setSpeedrunData(setProp(speedrunData, "Stronghold_Enter_Time", e.target.value))} />
                         </td>
                         <td className="error">{errorObj.Stronghold_Enter_Time}</td>
@@ -200,7 +202,7 @@ const SpeedrunInsertOrUpdate = () => {
                     <tr>
                         <td>Final Time (HH:MM:SS)</td>
                         <td>
-                            <input value={speedrunData.Final_Time}
+                            <input value={speedrunData.Final_Time} placeholder="00:00:00"
                                 onChange={e => setSpeedrunData(setProp(speedrunData, "Final_Time", e.target.value))} />
                         </td>
                         <td className="error">{errorObj.Final_Time}</td>
@@ -220,6 +222,16 @@ const SpeedrunInsertOrUpdate = () => {
                                 onChange={e => setSpeedrunData(setProp(speedrunData, "Bastion_Type", e.target.value))} />
                         </td>
                         <td className="error">{errorObj.Bastion_Type}</td>
+                    </tr>
+                    <tr>
+                        <td>Run Notes<br /><span className="hint">What went well? What would you change?</span></td>
+                        <td>
+                            <textarea rows="6" maxLength="2000" value={speedrunData.Run_Notes}
+                                placeholder="Explain this run: the seed, key decisions, mistakes, what you will try next time..."
+                                onChange={e => setSpeedrunData(setProp(speedrunData, "Run_Notes", e.target.value))} />
+                            <div className="hint">{speedrunData.Run_Notes.length} / 2000 characters</div>
+                        </td>
+                        <td className="error">{errorObj.Run_Notes}</td>
                     </tr>
                     <tr>
                         <td>Web User</td>

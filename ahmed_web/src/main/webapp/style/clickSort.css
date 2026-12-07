@@ -80,3 +80,29 @@
     vertical-align: middle;
     cursor: pointer;
 }
+
+/* The table may be wider than a phone; scroll inside this box so the PAGE never scrolls sideways. */
+.clickSort .tableScroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* Run Notes: a paragraph-sized field, so let it wrap (th headers stay nowrap). */
+.clickSort .notesCell {
+    min-width: 14rem;
+    max-width: 22rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.clickSort .emailCell {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+/* Structure and bastion type share one column: one short paragraph each. */
+.clickSort .cellLine {
+    margin: 0.1rem 0;
+    font-size: 1.1rem;
+}

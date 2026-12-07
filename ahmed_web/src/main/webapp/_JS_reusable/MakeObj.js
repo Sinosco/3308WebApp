@@ -11,6 +11,9 @@ function MakeObj({
     } = {} // if the consumer passes no object at all, it will act as if an empty object was passed.
     ) { 
 
+    var defaultBastionType = "No bastion type provided";
+    var defaultReflect = "No improvements";
+
     var ele = document.createElement("div");
     ele.classList.add("obj"); // adds styling to ele - see obj.css rules for ".obj"
 
@@ -61,9 +64,13 @@ function MakeObj({
     var reflectInput =          ele.getElementsByClassName("reflectInputClass")[0];
     var error =                 ele.getElementsByClassName("error")[0];
 
+    // start the drop down on the bastion type this object was created with (or "None Selected")
+    var knownBastion = Array.from(selectBastionType.options).some(function (o) { return o.value === bastionType; });
+    selectBastionType.value = knownBastion ? bastionType : "None";
+
     var display = function () {
         var setSpawnStructImg = "";
-        if (spawnStructImg === null) { setSpawnStructImg = `<br><img src='${pics/barrier.png}' alt='Image not available' /><br>`; } 
+        if (spawnStructImg === null) { setSpawnStructImg = `<br><img src='pics/barrier.png' alt='Image not available' /><br>`; } 
         else                 { setSpawnStructImg = `<br><img src='${spawnStructImg}' alt='No structure found' /><br>`; }
 
         objInfo.innerHTML = 
@@ -81,15 +88,16 @@ function MakeObj({
     ele.setNetherTime =     function(newTime){ ele.netherTime =      addMinutes(ele.netherTime, newTime); display(); };
     ele.setStrongholdTime = function(newTime){ ele.strongholdTime =  addMinutes(ele.strongholdTime, newTime); display(); };
     ele.setFinalTime =      function(newTime){ ele.finalTime =       addMinutes(ele.finalTime, newTime); display(); };
-    ele.setBastionType =    function(newType) { ele.bastionType =   newType; display(); };
-    ele.setReflect =        function(text) { ele.reflect +=          text;    display(); };
+    // Bastion type and "what to improve" REPLACE the old text (they never add on to it).
+    ele.setBastionType =    function(newType) { ele.bastionType = (newType === "None") ? defaultBastionType : newType; display(); };
+    ele.setReflect =        function(text) { ele.reflect = (text.trim() === "") ? defaultReflect : text.trim(); display(); };
     display();
 
     netherEnterButton.onclick = function()      {if(displayError(netherEnterInput.value));     else ele.setNetherTime(netherEnterInput.value); };
     strongholdEnterButton.onclick = function()  {if(displayError(strongholdEnterInput.value)); else ele.setStrongholdTime(strongholdEnterInput.value); };
     finalTimeButton.onclick = function()        {if(displayError(finalTimeInput.value));       else ele.setFinalTime(finalTimeInput.value); };
     selectBastionType.onchange = function ()    {ele.setBastionType(selectBastionType.value)}
-    reflectButton.onclick = function()          {ele.setReflect(reflectInput.value)}
+    reflectButton.onclick = function()          {ele.setReflect(reflectInput.value); reflectInput.value = "";}
         
     function displayError(input){
         if(isNaN(input) || input.trim() === ""){error.textContent = "One or several of your adjustment times are invalid"; return true;}

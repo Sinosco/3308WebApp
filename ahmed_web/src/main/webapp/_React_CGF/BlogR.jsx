@@ -33,9 +33,11 @@ function BlogR() {
                         <li>Image URL:                      Player_Skin</li>
                         <li>User Optional non-char field 1: Nether_Enter_Time</li>
                         <li>User Optional non-char field 2: Stronghold_Enter_Time</li>
-                        <li>Addtional:                      End_Enter_Time</li>
+                        <li>Addtional:                      Final_Time (total time of the run, required)</li>
                         <li>Addtional:                      Starting_Structure String</li>
                         <li>Addtional:                      Bastion_Type String</li>
+                        <li>Final Project addition:         Run_Notes (large character field, up to 2000 characters, where the runner explains the run)</li>
+                        <li>Foreign Key:                    web_user_id (required): every run belongs to a member</li>
                     </ul>
             <h3>HW 3 </h3>
                 <h4>Database</h4>
@@ -65,6 +67,9 @@ function BlogR() {
                 <p> This lab pretty straightforward, just having to copy over the sample code I made from the lab and doing some minor tweaks. I was able to basically just reuse the insert pages for web and speedrun so it wasn't too bad. I did catch a mistake where you could put negative membership prices but I fixed it. I also fixed the Get Profile issue I had from last</p>
             <h3>HW10</h3>
                 <p> This homework was very similar to the update lab/hw, if anything it was a bit simpler since there wasn't any form or validation or need to use getById. Getting the page to update without refreshing was a bit annoying, i got some help to implement that functionality. I modified the modalFw code a bit and added css which took a little bit of tinkering around but overall wasn't that bad. </p>
+            <h3>Final Project</h3>
+                <p>For the final project I had a few small issues to fix, some of which I already did, so it wasn't too much work. The biggest change was to my "other" table (Player_Info). I added a large character field where a runner explains their run. I made the web_user foreign key required in the database and fixed the "what to improve" box in the JS Components page so they replace their text instead of adding on to it.</p>
+                <p>Click <a href="docs/WebAPIErrorDoc.pdf" target="_blank">here</a> to view the WebAPI Error Documentation again.</p>
         </div>
     );
 }

@@ -20,7 +20,8 @@
 }
 
 .insertArea input,
-.insertArea select {
+.insertArea select,
+.insertArea textarea {
     width: 14rem;
     max-width: 100%;
     padding: 0.25rem;
@@ -44,4 +45,15 @@
     .insertArea tr {
         margin-bottom: 0.75rem;
     }
+}
+
+.insertArea textarea {
+    width: 20rem;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.insertArea .hint {
+    font-size: 0.8rem;
+    color: #444444;
 }
