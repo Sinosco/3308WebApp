@@ -69,7 +69,6 @@ function BlogR() {
                 <p> This homework was very similar to the update lab/hw, if anything it was a bit simpler since there wasn't any form or validation or need to use getById. Getting the page to update without refreshing was a bit annoying, i got some help to implement that functionality. I modified the modalFw code a bit and added css which took a little bit of tinkering around but overall wasn't that bad. </p>
             <h3>Final Project</h3>
                 <p>For the final project I had a few small issues to fix, some of which I already did, so it wasn't too much work. The biggest change was to my "other" table (Player_Info). I added a large character field where a runner explains their run. I made the web_user foreign key required in the database and fixed the "what to improve" box in the JS Components page so they replace their text instead of adding on to it.</p>
-                <p>Click <a href="docs/WebAPIErrorDoc.pdf" target="_blank">here</a> to view the WebAPI Error Documentation again.</p>
         </div>
     );
 }
