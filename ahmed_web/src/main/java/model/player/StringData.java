@@ -2,15 +2,16 @@ package model.player;
 
 public class StringData {
     public String Player_id = ""; // auto-increment primary key
-    public String Player_Username = ""; // varChar 45, must be unique
-    public String Player_Skin = ""; // varChar 45, required (length >=1)
-    public String Nether_Enter_Time = ""; // varChar 500, required (length >=1)
-    public String Stronghold_Enter_Time = ""; // type date, optional
-    public String Final_Time = ""; // type decimal, optional
-    public String Starting_Structure = ""; // foreign key (integer), required by DB
-    public String Bastion_Type = ""; // varChar, joined from user_role table.
-    public String web_user_id = ""; // varChar, joined from user_role table.
-    public String userEmail = ""; // varChar, joined from user_role table.
+    public String Player_Username = ""; // varChar 16, required, must be unique
+    public String Player_Skin = ""; // varChar 500, image URL, optional
+    public String Nether_Enter_Time = ""; // type time (HH:MM:SS), optional
+    public String Stronghold_Enter_Time = ""; // type time (HH:MM:SS), optional
+    public String Final_Time = ""; // type time (HH:MM:SS), required
+    public String Starting_Structure = ""; // varChar 20, optional
+    public String Bastion_Type = ""; // varChar 15, optional
+    public String Run_Notes = ""; // varChar 2000 (large character field), optional: the runner explains the run
+    public String web_user_id = ""; // foreign key (integer) to web_user, required by DB
+    public String userEmail = ""; // varChar, joined from web_user table.
 
     public String errorMsg = ""; // not actually in the database, used by the app
                                  // to convey success or failure.
@@ -26,7 +27,7 @@ public class StringData {
     public int characterCount() {
         String s = this.Player_id + this.Player_Username + this.Player_Skin +
                 this.Nether_Enter_Time + this.Stronghold_Enter_Time + this.Final_Time +
-                this.Starting_Structure + this.Bastion_Type + this.web_user_id + this.userEmail;
+                this.Starting_Structure + this.Bastion_Type + this.Run_Notes + this.web_user_id + this.userEmail;
         return s.length();
     }
 
@@ -41,6 +42,7 @@ public class StringData {
                 + ", Final Time: " + this.Final_Time
                 + ", Starting Structure: " + this.Starting_Structure
                 + ", Bastion Type: " + this.Bastion_Type
+                + ", Run Notes: " + this.Run_Notes
                 + ", Web User Id: " + this.web_user_id
                 + ", User Email: " + this.userEmail;
     }

@@ -1,0 +1,70 @@
+
+.modalBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    background-color: rgba(0, 0, 0, 0.4);
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.modalBackdrop.fadeOut {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modalStyle {
+    position: fixed;
+    z-index: 5;
+    box-sizing: border-box;
+
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 30rem;
+    max-height: 60%;
+    overflow-y: auto;
+
+    padding: 1rem 1.5rem 1.25rem 1.5rem;
+    border-radius: 0.5rem;
+    background-color: white;
+    box-shadow: 0.25rem 0.25rem 1rem rgba(0, 0, 0, 0.5);
+    font-size: 1.1rem;
+
+    opacity: 1;
+    transition: opacity 0.4s, top 0.4s;
+}
+
+.modalStyle.fadeOut {
+    opacity: 0;
+    top: -1000px;
+    pointer-events: none;
+}
+
+.modalStyle p {
+    margin: 0.5rem 0 1rem 0;
+    overflow-wrap: anywhere;
+}
+
+.modalStyle .x {
+    float: right;
+    color: black;
+    font-size: 1.75rem;
+    font-weight: bold;
+    margin-left: 1rem;
+    cursor: pointer;
+}
+
+.modalStyle .buttonArea {
+    text-align: right;
+}
+
+.modalStyle .buttonArea input {
+    margin-left: 0.5rem;
+    padding: 0.4rem 1rem;
+    font-size: 1rem;
+}

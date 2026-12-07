@@ -65,6 +65,31 @@ const AjaxUsers = ({url}) => {
 
     function callInsert() { window.location.hash = "#/userInsert"; }
 
+    function deleteUser(userObj) {
+        modalFw.confirm(
+            "Do you really want to delete " + userObj.userEmail + " (id " + userObj.webUserId + ")?",
+            function () {
+                ajax_alt(
+                    "webUser/delete?userId=" + encodeURIComponent(userObj.webUserId),
+
+                    function (obj) {
+                        if (obj.errorMsg.length === 0) {
+                            setDbList((prev) => prev.filter((u) => u.webUserId !== userObj.webUserId));
+                            setFilteredList((prev) => prev.filter((u) => u.webUserId !== userObj.webUserId));
+                            modalFw.snackBar("User " + userObj.userEmail + " was deleted.", 3000);
+                        } else {
+                            modalFw.alert(obj.errorMsg);
+                        }
+                    },
+
+                    function (msg) {
+                        modalFw.alert("Cannot delete this user because the server could not be reached. " + msg);
+                    }
+                );
+            }
+        );
+    }
+
     function sortByProp(propName, sortType) {
         let listCopy = structuredClone(dbList);  
 
@@ -120,6 +145,7 @@ const AjaxUsers = ({url}) => {
             <table>
                 <tr>
                     <th></th> {/* column for the edit icon */}
+                    <th></th> {/* column for the delete icon */}
                     <th onClick={() => sortByProp("userEmail", "text")} >
                             <img src="icons/dark/blackDownSort.png" />Email
                         </th>
@@ -147,6 +173,10 @@ const AjaxUsers = ({url}) => {
                                     <img src="icons/dark/blackUpdate.png" className="clickLink"
                                         title="Edit this user" alt="Edit" />
                                 </a>
+                            </td>
+                            <td>
+                                <img src="icons/dark/blackDelete.png" className="clickLink"
+                                    title="Delete this user" alt="Delete" onClick={() => deleteUser(listObj)} />
                             </td>
                             <td>{listObj.userEmail} ({listObj.webUserId})</td>
                             <td className="shadowImage textAlignCenter"><img src={listObj.userImage} /></td>

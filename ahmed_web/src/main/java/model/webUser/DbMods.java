@@ -225,4 +225,43 @@ public class DbMods {
         return sd;
     } // getById
 
+
+    public static String delete(DbConn dbc, String userId) {
+
+        if ((userId == null) || (userId.trim().length() == 0)) {
+            return "Cannot delete this user because no user id was provided.";
+        }
+
+        if (dbc.getErr().length() > 0) { // cannot proceed, db connection error
+            return "The database is currently unavailable. Please try later or contact support. "
+                    + "Technical details: " + dbc.getErr();
+        }
+
+        Integer id = Validate.convertInteger(userId.trim());
+        if (id == null) {
+            return "Cannot delete this user because the user id '" + userId + "' is not a whole number.";
+        }
+
+        PrepStatement pStatement = new PrepStatement(dbc, "DELETE FROM web_user WHERE web_user_id = ?");
+        pStatement.setInt(1, id);
+
+        int numRows = pStatement.executeUpdate();
+        String technicalMsg = pStatement.getErrorMsg();
+
+        if (technicalMsg.length() > 0) {
+            if (technicalMsg.contains("foreign key")) {
+                return "This user could not be deleted because there are speedruns associated with their account. "
+                        + "Technical details: " + technicalMsg;
+            }
+            return "This user could not be deleted. Technical details: " + technicalMsg;
+        }
+        if (numRows == 0) {
+            return "This record must have been deleted just now by another user. "
+                    + "Technical details: 0 records were deleted for web_user_id " + id + ".";
+        }
+        if (numRows > 1) {
+            return "Programmer error: " + numRows + " records were deleted when exactly 1 was expected.";
+        }
+        return ""; // SUCCESS
+    } // delete
 }

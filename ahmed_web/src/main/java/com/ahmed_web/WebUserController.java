@@ -164,4 +164,17 @@ public class WebUserController {
         return Json.toJson(errorData);
     }
 
+    @GetMapping(value = "/webUser/delete", params = { "userId" }, produces = "application/json")
+    public String delete(@RequestParam("userId") String deleteUserId) {
+        StringData sd = new StringData();
+        if (deleteUserId == null) {
+            sd.errorMsg = "Error: URL must be webUser/delete?userId=xx where xx is the " +
+                    "web_user_id of the web_user record to be deleted.";
+        } else {
+            DbConn dbc = new DbConn();
+            sd.errorMsg = DbMods.delete(dbc, deleteUserId);
+            dbc.close();
+        }
+        return Json.toJson(sd);
+    }
 }

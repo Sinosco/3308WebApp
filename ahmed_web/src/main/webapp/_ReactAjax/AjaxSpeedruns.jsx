@@ -69,6 +69,31 @@ const AjaxSpeedruns = ({ url }) => {
 
     function callInsert() { window.location.hash = "#/speedrunInsert"; }
 
+    function deleteSpeedrun(runObj) {
+        modalFw.confirm(
+            "Do you really want to delete the speedrun by " + runObj.Player_Username + " (id " + runObj.Player_id + ")?",
+            function () {
+                ajax_alt(
+                    "Player_Info/delete?playerId=" + encodeURIComponent(runObj.Player_id),
+
+                    function (obj) {
+                        if (obj.errorMsg.length === 0) {
+                            setDbList((prev) => prev.filter((r) => r.Player_id !== runObj.Player_id));
+                            setFilteredList((prev) => prev.filter((r) => r.Player_id !== runObj.Player_id));
+                            modalFw.snackBar("The speedrun by " + runObj.Player_Username + " was deleted.", 3000);
+                        } else {
+                            modalFw.alert(obj.errorMsg);
+                        }
+                    },
+
+                    function (msg) {
+                        modalFw.alert("Cannot delete this speedrun because the server could not be reached. " + msg);
+                    }
+                );
+            }
+        );
+    } // deleteSpeedrun
+
     function sortByProp(propName, sortType) {
         let listCopy = structuredClone(dbList);
 
@@ -122,6 +147,7 @@ const AjaxSpeedruns = ({ url }) => {
             <table>
                 <tr>
                     <th></th> {/* column for the edit icon */}
+                    <th></th> {/* column for the delete icon */}
                     <th onClick={() => sortByProp("Player_Username", "text")} >
                         <img src="icons/dark/blackDownSort.png" />Username
                     </th>
@@ -159,6 +185,10 @@ const AjaxSpeedruns = ({ url }) => {
                                     <img src="icons/dark/blackUpdate.png" className="clickLink"
                                         title="Edit this speedrun" alt="Edit" />
                                 </a>
+                            </td>
+                            <td>
+                                <img src="icons/dark/blackDelete.png" className="clickLink"
+                                    title="Delete this speedrun" alt="Delete" onClick={() => deleteSpeedrun(listObj)} />
                             </td>
                             <td className="skinSizing">{listObj.Player_Username}<br /><img src={listObj.Player_Skin} /></td>
                             <td className="textAlignRight">{listObj.Nether_Enter_Time}</td>

@@ -41,6 +41,7 @@ public class DbMods {
                     + "AND Final_Time = ? "
                     + "AND COALESCE(Starting_Structure,'') = ? "
                     + "AND COALESCE(Bastion_Type,'') = ? "
+                    + "AND COALESCE(Run_Notes,'') = ? "
                     + "AND web_user_id = ? "
                     + "AND Player_id <> ?";
             PreparedStatement ps = dbc.getConn().prepareStatement(sql);
@@ -50,8 +51,9 @@ public class DbMods {
             ps.setString(4, d.Final_Time.trim());
             ps.setString(5, d.Starting_Structure);
             ps.setString(6, d.Bastion_Type);
-            ps.setInt(7, Validate.convertInteger(d.web_user_id));
-            ps.setInt(8, excludeId);
+            ps.setString(7, d.Run_Notes);
+            ps.setInt(8, Validate.convertInteger(d.web_user_id));
+            ps.setInt(9, excludeId);
             ResultSet rs = ps.executeQuery();
             boolean exists = rs.next() && rs.getInt(1) > 0;
             rs.close();
@@ -79,6 +81,7 @@ public class DbMods {
         errorMsgs.Final_Time = timeMsg(inputData.Final_Time, true);
         errorMsgs.Starting_Structure = Validate.stringMsg(inputData.Starting_Structure, 20, false);
         errorMsgs.Bastion_Type = Validate.stringMsg(inputData.Bastion_Type, 15, false);
+        errorMsgs.Run_Notes = Validate.stringMsg(inputData.Run_Notes, 2000, false);
         errorMsgs.web_user_id = Validate.integerMsg(inputData.web_user_id, true);
 
         return errorMsgs;
@@ -100,8 +103,8 @@ public class DbMods {
             }
 
             String sql = "INSERT INTO Player_Info (Player_Username, Player_Skin, Nether_Enter_Time, "
-                    + "Stronghold_Enter_Time, Final_Time, Starting_Structure, Bastion_Type, web_user_id) "
-                    + "VALUES (?,?,NULLIF(?,''),NULLIF(?,''),?,?,?,?)";
+                    + "Stronghold_Enter_Time, Final_Time, Starting_Structure, Bastion_Type, Run_Notes, web_user_id) "
+                    + "VALUES (?,?,NULLIF(?,''),NULLIF(?,''),?,?,?,?,?)";
 
             // PrepStatement is Sally's wrapper class for java.sql.PreparedStatement
             // Only difference is that Sally's class takes care of encoding null
@@ -116,7 +119,8 @@ public class DbMods {
             pStatement.setString(5, inputData.Final_Time.trim());
             pStatement.setString(6, inputData.Starting_Structure);
             pStatement.setString(7, inputData.Bastion_Type);
-            pStatement.setInt(8, Validate.convertInteger(inputData.web_user_id));
+            pStatement.setString(8, inputData.Run_Notes);
+            pStatement.setInt(9, Validate.convertInteger(inputData.web_user_id));
 
             // here the SQL statement is actually executed
             int numRows = pStatement.executeUpdate();
@@ -164,7 +168,7 @@ public class DbMods {
 
         String sql = "UPDATE Player_Info SET Player_Username = ?, Player_Skin = ?, "
                 + "Nether_Enter_Time = NULLIF(?,''), Stronghold_Enter_Time = NULLIF(?,''), "
-                + "Final_Time = ?, Starting_Structure = ?, Bastion_Type = ?, web_user_id = ? "
+                + "Final_Time = ?, Starting_Structure = ?, Bastion_Type = ?, Run_Notes = ?, web_user_id = ? "
                 + "WHERE Player_id = ?";
 
         PrepStatement pStatement = new PrepStatement(dbc, sql);
@@ -176,8 +180,9 @@ public class DbMods {
         pStatement.setString(5, updateData.Final_Time.trim());
         pStatement.setString(6, updateData.Starting_Structure);
         pStatement.setString(7, updateData.Bastion_Type);
-        pStatement.setInt(8, Validate.convertInteger(updateData.web_user_id));
-        pStatement.setInt(9, Validate.convertInteger(updateData.Player_id));
+        pStatement.setString(8, updateData.Run_Notes);
+        pStatement.setInt(9, Validate.convertInteger(updateData.web_user_id));
+        pStatement.setInt(10, Validate.convertInteger(updateData.Player_id));
 
         int numRows = pStatement.executeUpdate();
 
@@ -217,7 +222,7 @@ public class DbMods {
         }
         try {
             String sql = "SELECT Player_id, Player_Username, Player_Skin, Nether_Enter_Time, "
-                    + "Stronghold_Enter_Time, Final_Time, Starting_Structure, Bastion_Type, "
+                    + "Stronghold_Enter_Time, Final_Time, Starting_Structure, Bastion_Type, Run_Notes, "
                     + "Player_Info.web_user_id, user_email "
                     + "FROM Player_Info LEFT JOIN web_user ON Player_Info.web_user_id = web_user.web_user_id "
                     + "WHERE Player_id = ?";
@@ -234,6 +239,7 @@ public class DbMods {
                 sd.Final_Time = Format.fmtTime(results.getObject("Final_Time"));
                 sd.Starting_Structure = Format.fmtString(results.getObject("Starting_Structure"));
                 sd.Bastion_Type = Format.fmtString(results.getObject("Bastion_Type"));
+                sd.Run_Notes = Format.fmtString(results.getObject("Run_Notes"));
                 sd.web_user_id = Format.fmtInteger(results.getObject("web_user_id"));
                 sd.userEmail = Format.fmtString(results.getObject("user_email"));
             } else {
@@ -247,4 +253,38 @@ public class DbMods {
         return sd;
     } // getById
 
+    public static String delete(DbConn dbc, String playerId) {
+
+        if ((playerId == null) || (playerId.trim().length() == 0)) {
+            return "Cannot delete this speedrun because no speedrun id was provided.";
+        }
+
+        if (dbc.getErr().length() > 0) { // cannot proceed, db connection error
+            return "The database is currently unavailable. Please try later or contact support. "
+                    + "Technical details: " + dbc.getErr();
+        }
+
+        Integer id = Validate.convertInteger(playerId.trim());
+        if (id == null) {
+            return "Cannot delete this speedrun because the speedrun id '" + playerId + "' is not a whole number.";
+        }
+
+        PrepStatement pStatement = new PrepStatement(dbc, "DELETE FROM Player_Info WHERE Player_id = ?");
+        pStatement.setInt(1, id);
+
+        int numRows = pStatement.executeUpdate();
+        String technicalMsg = pStatement.getErrorMsg();
+
+        if (technicalMsg.length() > 0) {
+            return "This speedrun could not be deleted. Technical details: " + technicalMsg;
+        }
+        if (numRows == 0) {
+            return "This record must have been deleted just now by another user. "
+                    + "Technical details: 0 records were deleted for Player_id " + id + ".";
+        }
+        if (numRows > 1) {
+            return "Programmer error: " + numRows + " records were deleted when exactly 1 was expected.";
+        }
+        return ""; // SUCCESS
+    } // delete
 }

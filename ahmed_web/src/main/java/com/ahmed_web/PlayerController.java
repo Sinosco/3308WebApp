@@ -107,4 +107,19 @@ public class PlayerController {
         }
         return Json.toJson(errorData);
     }
+
+    @GetMapping(value = "/Player_Info/delete", params = { "playerId" }, produces = "application/json")
+    public String delete(@RequestParam("playerId") String deletePlayerId) {
+
+        StringData sd = new StringData();
+        if (deletePlayerId == null) {
+            sd.errorMsg = "Error: URL must be Player_Info/delete?playerId=xx where xx is the " +
+                    "Player_id of the Player_Info record to be deleted.";
+        } else {
+            DbConn dbc = new DbConn();
+            sd.errorMsg = DbMods.delete(dbc, deletePlayerId);
+            dbc.close(); // EVERY code path that opens a db connection must close it
+        }
+        return Json.toJson(sd);
+    }
 }
